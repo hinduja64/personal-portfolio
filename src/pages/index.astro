@@ -1,163 +1,126 @@
 ---
 import Layout from '../layouts/Layout.astro';
 
-const projects = [
+type Item = { title: string; href?: string; desc: string };
+
+const work: Item[] = [
 	{
-		title: "Chessing",
-		href: "https://chess.ing",
-		external: true,
-		desc: "A chess platform for kids where every concept maps to its prerequisites and downstream variations. $10K ARR and partnerships with three Bay Area chess clubs."
+		title: 'Roopa',
+		href: 'https://roopahealth.com',
+		desc: "Women's health is still treated as a side speciality. A woman with PMOS sees a gynaecologist, an endocrinologist and a dermatologist one visit at a time, and no one sees the whole picture. Roopa puts them in one care team with one plan. The app keeps her on track between visits. Every check-in also adds to a long-term record of women's hormonal and metabolic health, so care gets better for every woman after her. I'm a co-founder and built the patient app, the care app and our ops tools with AI coding tools.",
 	},
 	{
-		title: "ML research at IIIT-Hyderabad",
-		href: "#",
-		external: false,
-		desc: "Industry partner to three labs working on chess pedagogy and learning measurement. I work with Vishnu Sreekumar (CogSci), Anil Nelakanti (LTRC), and Vineet Gandhi (CVIT)."
+		title: 'Chess.ing',
+		href: 'https://chess.ing',
+		desc: "Chess is fun. Learning it isn't. Chess.ing maps every concept to what you need first and what comes next. An AI tutor called SENA teaches from that map. $10K ARR and partnerships with three Bay Area chess clubs.",
 	},
 	{
-		title: "Sub-30 5K AI Pacer",
-		href: "/posts/sub-30-5k",
-		external: true,
-		desc: "A Gemini agent that reads my heart rate, sleep, and cycle phase and tells me how hard to run. Most training plans ignore the female biological clock. Started at 39:13 in February, now at 34:00, targeting sub-30."
+		title: 'Research at IIIT-Hyderabad',
+		desc: 'Does talking to an AI tutor help you learn better than reading an explanation? We\'re testing it with chess puzzles. I work with professors from three departments. Vishnu Sreekumar in Cognitive Science, Anil Nelakanti at LTRC and Vineet Gandhi at CVIT.',
 	},
-	{
-		title: "Glass snake",
-		href: "/glass-snake_5.html",
-		external: true,
-		desc: "A hand-tracked AR snake game inspired by a 20ft python at KBR park and thousands of hours on Nokia snake as a kid. Built with Claude Fable."
-	},
-	{
-		title: "Trippy Cat Dance",
-		href: "/media/cat_dance_final.mp4",
-		external: true,
-		desc: "3D sprite sequences synced to music tempo using FBM noise fields and exponential beat decay. No purpose, it just looked good."
-	}
 ];
+
+const builds: Item[] = [
+	{ title: 'Sub-30 5K AI Pacer', href: '/posts/sub-30-5k', desc: 'Vibe-coded for fun. It reads my heart rate, sleep and cycle phase and plans my next run.' },
+	{ title: 'ChessChords', desc: 'Play a chess move and hear a guitar chord. Built on the Web Audio API.' },
+	{ title: 'Dream Board of Advisors', desc: 'Ask a question and 14 advisor personas argue it out.' },
+	{ title: 'Glass snake', href: '/glass-snake_5.html', desc: 'Vibe-coded for fun. Hand-tracked AR snake inspired by a 20ft python at KBR Park.' },
+	{ title: 'Build your own SQLite', href: 'https://github.com/hinduja64/Build-your-own-SQLite', desc: 'Rebuilt from scratch to learn how a database works.' },
+	{ title: 'HTTP server', href: 'https://github.com/hinduja64/HTTP_server', desc: 'Rebuilt from scratch to learn how the web works.' },
+	{ title: 'Math foundation tools', href: 'https://github.com/hinduja64/math-foundation-tools', desc: 'Python functions that check the math I learn on Math Academy.' },
+	{ title: 'Trippy Cat Dance', href: '/media/cat_dance_final.mp4', desc: '3D sprites synced to the beat. No purpose.' },
+];
+
+const life = [
+	{ title: 'Chess', desc: "Played at the national level. 1800+ now. Went undefeated at the Mechanics' Institute as an unrated player." },
+	{ title: 'Running', desc: '39:13 to 33:00 in the 5K since February. Sub-30 next, and a half marathon.' },
+	{ title: 'Guitar', desc: 'I play to build intuition, the same way chess and math do.' },
+	{ title: 'Dancing', desc: 'Just for fun.' },
+	{ title: 'Hiking', desc: 'Always looking for a new spot to explore.' },
+	{ title: 'Math', desc: 'Relearning it properly, from the ground up.' },
+	{ title: 'Instagram', href: 'https://instagram.com/hindujareddy_', desc: "I explain AI in Telugu for people who use ChatGPT but aren't engineers." },
+];
+
+const isExternal = (href?: string) => !!href && href.startsWith('http');
 ---
 
-<Layout title="Hinduja Reddy">
-	<script is:inline>
-		(() => {
-			try {
-				const saved = localStorage.getItem('theme');
-				const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-				const isDark = saved ? saved === 'dark' : prefersDark;
-				if (isDark) document.documentElement.classList.add('dark');
-			} catch (_) {}
-		})();
-	</script>
-
-	<main class="page">
-		<nav class="navbar">
-			<a href="/" class="nav-brand">Hinduja Reddy</a>
-			<div class="nav-right">
-				<div class="nav-links">
-					<a href="/" class="active">Home</a>
-					<a href="/posts">Posts</a>
-					<a href="/about">About</a>
-				</div>
-				<button id="theme-toggle" class="theme-btn" aria-label="Toggle theme">
-					<svg class="sun" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.22" x2="5.64" y2="17.76"></line><line x1="18.36" y1="5.64" x2="19.78" y2="7.06"></line></svg>
-					<svg class="moon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
-				</button>
+<Layout title="Hinduja Reddy · Co-founder at Roopa" active="home">
+	<header class="profile-header">
+		<div class="profile-avatar-box">
+			<img src="/avatar.jpeg" alt="Hinduja Reddy" class="avatar" />
+		</div>
+		<div class="profile-text-box">
+			<h1>Hi, I'm Hinduja.</h1>
+			<p class="profile-bio-summary">
+				I build products that help people learn and get healthier. Right now that's
+				<a href="https://roopahealth.com" target="_blank" rel="noopener noreferrer" class="inline-link">Roopa</a>,
+				where I'm a co-founder. We help women manage PMOS with a team of doctors and an app that keeps them on track every day.
+				I also co-founded
+				<a href="https://chess.ing" target="_blank" rel="noopener noreferrer" class="inline-link">Chess.ing</a>
+				and work with IIIT-Hyderabad on how people learn.
+			</p>
+			<div class="social-links-row">
+				<a href="https://github.com/hinduja64" target="_blank" rel="noopener noreferrer">GitHub</a>
+				<span class="dot-separator">·</span>
+				<a href="https://x.com/hinduja_reddy_" target="_blank" rel="noopener noreferrer">X</a>
+				<span class="dot-separator">·</span>
+				<a href="https://instagram.com/hindujareddy_" target="_blank" rel="noopener noreferrer">Instagram</a>
 			</div>
-		</nav>
+		</div>
+	</header>
 
-		<header class="profile-header">
-			<div class="profile-avatar-box">
-				<img src="/avatar.jpeg" alt="Hinduja Reddy" class="avatar" />
-			</div>
-			<div class="profile-text-box">
-				<h1>Hi, I'm Hinduja.</h1>
-				<p class="profile-bio-summary">
-					Co-founder and product lead at <a href="https://chess.ing/" target="_blank" rel="noopener noreferrer" class="inline-link">Chessing</a>, a chess platform for kids built as a knowledge graph. The rest of my time goes to ML research at IIIT-Hyderabad and training an AI coach on my own running data.
-				</p>
-				<div class="social-links-row">
-					<a href="https://github.com/hinduja64" target="_blank" rel="noopener noreferrer">GitHub</a>
-					<span class="dot-separator">·</span>
-					<a href="https://x.com/hinduja_reddy_" target="_blank" rel="noopener noreferrer">X</a>
-					<span class="dot-separator">·</span>
-					<a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-				</div>
-			</div>
-		</header>
+	<hr class="section-divider" />
 
-		<hr class="section-divider" />
-
-		<section class="posts-list-wrapper">
-			{projects.map(p => (
+	<section>
+		<h2 class="section-heading">Work</h2>
+		<div class="posts-list-wrapper">
+			{work.map((p) => (
 				<article class="post-block">
-					<h2 class="post-title">
-						{p.external
+					<h3 class="post-title">
+						{p.href
 							? <a href={p.href} target="_blank" rel="noopener noreferrer">{p.title} <span class="arrow">↗</span></a>
-							: <a href={p.href}>{p.title}</a>
-						}
-					</h2>
+							: <span>{p.title}</span>}
+					</h3>
 					<p class="post-excerpt">{p.desc}</p>
 				</article>
 			))}
-		</section>
-	</main>
+		</div>
+	</section>
+
+	<hr class="section-divider" />
+
+	<section>
+		<h2 class="section-heading">Builds</h2>
+		<ul class="compact-list">
+			{builds.map((b) => (
+				<li>
+					{b.href
+						? <a href={b.href} {...(isExternal(b.href) ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>{b.title} <span class="arrow">↗</span></a>
+						: <span class="plain-title">{b.title}</span>}
+					<span class="compact-desc">{b.desc}</span>
+				</li>
+			))}
+		</ul>
+	</section>
+
+	<hr class="section-divider" />
+
+	<section>
+		<h2 class="section-heading">Life</h2>
+		<ul class="compact-list">
+			{life.map((l) => (
+				<li>
+					{l.href
+						? <a href={l.href} target="_blank" rel="noopener noreferrer">{l.title} <span class="arrow">↗</span></a>
+						: <span class="plain-title">{l.title}</span>}
+					<span class="compact-desc">{l.desc}</span>
+				</li>
+			))}
+		</ul>
+	</section>
 </Layout>
 
-<script>
-	const setupTheme = () => {
-		const btn = document.getElementById('theme-toggle');
-		btn?.addEventListener('click', () => {
-			const isDark = document.documentElement.classList.toggle('dark');
-			localStorage.setItem('theme', isDark ? 'dark' : 'light');
-		});
-	};
-	setupTheme();
-	document.addEventListener('astro:after-swap', setupTheme);
-</script>
-
-<style is:global>
-	:root {
-		--bg: #fdfdfd;
-		--text: #111;
-		--meta: #666;
-		--link: #0066cc;
-		--border: #eaeaea;
-		--selection-bg: #fff2a8;
-		--selection-text: #111;
-	}
-	html.dark {
-		--bg: #0e0e10;
-		--text: #e8e8e8;
-		--meta: #888;
-		--link: #7cb9ff;
-		--border: #2a2a2d;
-		--selection-bg: #4a3a7a;
-		--selection-text: #fff;
-	}
-	html, body {
-		background: var(--bg);
-		color: var(--text);
-		transition: background 0.2s ease, color 0.2s ease;
-	}
-	::selection {
-		background: var(--selection-bg);
-		color: var(--selection-text);
-	}
-</style>
-
 <style>
-	.page { max-width: 650px; margin: 0 auto; padding: 40px 20px 80px; }
-	.navbar { display: flex; justify-content: space-between; align-items: center; padding-bottom: 1.25rem; margin-bottom: 3.5rem; border-bottom: 1px solid var(--border); }
-	.nav-brand { font-size: 1.15rem; font-weight: 700; text-decoration: none; color: var(--text); letter-spacing: -0.01em; }
-	.nav-right { display: flex; align-items: center; gap: 1.5rem; }
-	.nav-links { display: flex; gap: 1.25rem; }
-	.nav-links a { text-decoration: none; color: var(--meta); font-size: 0.95rem; font-weight: 500; transition: color 0.15s ease; }
-	.nav-links a:hover, .nav-links a.active { color: var(--text); }
-
-	.theme-btn { background: none; border: none; color: var(--meta); cursor: pointer; padding: 4px; display: flex; align-items: center; justify-content: center; transition: color 0.15s ease; }
-	.theme-btn:hover { color: var(--text); }
-	.theme-btn .sun { display: block; }
-	.theme-btn .moon { display: none; }
-	:global(html.dark) .theme-btn .sun { display: none; }
-	:global(html.dark) .theme-btn .moon { display: block; }
-
 	.profile-header { display: flex; gap: 2rem; align-items: flex-start; margin-bottom: 2.5rem; }
 	.profile-avatar-box { flex-shrink: 0; }
 	.avatar { width: 110px; height: 110px; border-radius: 50%; object-fit: cover; display: block; }
@@ -165,43 +128,30 @@ const projects = [
 	.profile-text-box h1 { font-size: 1.8rem; font-weight: 700; margin: 0 0 0.5rem 0; color: var(--text); letter-spacing: -0.02em; }
 	.profile-bio-summary { margin: 0 0 1rem 0; color: var(--text); font-size: 1.02rem; line-height: 1.6; opacity: 0.85; }
 
-	.inline-link {
-		color: var(--link);
-		text-decoration: none;
-		font-weight: 500;
-		background-image: linear-gradient(var(--link), var(--link));
-		background-size: 0% 1px;
-		background-position: 0 100%;
-		background-repeat: no-repeat;
-		transition: background-size 0.25s ease;
-	}
-	.inline-link:hover { background-size: 100% 1px; }
-
 	.social-links-row { display: flex; align-items: center; gap: 0.5rem; font-size: 0.9rem; }
 	.social-links-row a { color: var(--meta); text-decoration: none; transition: color 0.15s ease; }
 	.social-links-row a:hover { color: var(--link); text-decoration: underline; }
 	.dot-separator { color: var(--meta); user-select: none; }
 
-	.section-divider {
-		border: none;
-		border-top: 1px solid var(--border);
-		margin: 3rem 0 3rem;
-	}
+	.section-divider { border: none; border-top: 1px solid var(--border); margin: 3rem 0; }
 
-	.posts-list-wrapper { display: flex; flex-direction: column; gap: 2.5rem; }
+	.posts-list-wrapper { display: flex; flex-direction: column; gap: 2.25rem; }
 	.post-block { transition: transform 0.18s ease; }
 	.post-block:hover { transform: translateX(4px); }
-
 	.post-title { font-size: 1.25rem; font-weight: 600; margin: 0 0 0.5rem 0; letter-spacing: -0.01em; }
-	.post-title a { color: var(--link); text-decoration: none; transition: color 0.15s ease; }
+	.post-title a { color: var(--link); text-decoration: none; }
 	.post-title a:hover { text-decoration: underline; }
-	.post-title .arrow {
-		display: inline-block;
-		font-weight: 400;
-		transition: transform 0.15s ease;
-	}
-	.post-title a:hover .arrow { transform: translate(3px, -3px); }
+	.post-title span:not(.arrow) { color: var(--text); }
+	.arrow { display: inline-block; font-weight: 400; transition: transform 0.15s ease; }
+	a:hover .arrow { transform: translate(3px, -3px); }
 	.post-excerpt { margin: 0; color: var(--text); font-size: 0.98rem; line-height: 1.6; opacity: 0.9; }
+
+	.compact-list { padding: 0; margin: 0; list-style: none; display: flex; flex-direction: column; gap: 0.85rem; }
+	.compact-list li { font-size: 1rem; line-height: 1.5; }
+	.compact-list a { color: var(--link); text-decoration: none; font-weight: 600; }
+	.compact-list a:hover { text-decoration: underline; }
+	.plain-title { font-weight: 600; color: var(--text); }
+	.compact-desc { color: var(--text); opacity: 0.8; margin-left: 0.35rem; }
 
 	@media (max-width: 560px) {
 		.profile-header { flex-direction: column; gap: 1.25rem; align-items: center; text-align: center; }
