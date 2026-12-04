@@ -43,7 +43,7 @@ const formId = import.meta.env.PUBLIC_FORMSPREE_ID;
 
 	<section class="contact-section" id="contact">
 		<h2>Say hi</h2>
-		<p class="contact-line">Working on women's health, AI or learning? Send me a note here or find me on <a href="https://x.com/hinduja_reddy_" target="_blank" rel="noopener noreferrer" class="inline-link">X</a>.</p>
+		<p class="contact-line">Working on women's health, AI or learning? {formId ? 'Send me a note here or find me on ' : 'Find me on '}<a href="https://x.com/hinduja_reddy_" target="_blank" rel="noopener noreferrer" class="inline-link">X</a>.</p>
 
 		{formId ? (
 			<form id="contact-form" class="contact-form" action={`https://formspree.io/f/${formId}`} method="POST">
