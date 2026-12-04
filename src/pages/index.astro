@@ -25,21 +25,9 @@ const builds: Item[] = [
 	{ title: 'ChessChords', desc: 'Play a chess move and hear a guitar chord. Built on the Web Audio API.' },
 	{ title: 'Dream Board of Advisors', desc: 'Ask a question and 14 advisor personas argue it out.' },
 	{ title: 'Glass snake', href: '/glass-snake_5.html', desc: 'Vibe-coded for fun. Hand-tracked AR snake inspired by a 20ft python at KBR Park.' },
-	{ title: 'Build your own SQLite', href: 'https://github.com/hinduja64/Build-your-own-SQLite', desc: 'Rebuilt from scratch to learn how a database works.' },
-	{ title: 'HTTP server', href: 'https://github.com/hinduja64/HTTP_server', desc: 'Rebuilt from scratch to learn how the web works.' },
-	{ title: 'Math foundation tools', href: 'https://github.com/hinduja64/math-foundation-tools', desc: 'Python functions that check the math I learn on Math Academy.' },
 	{ title: 'Trippy Cat Dance', href: '/media/cat_dance_final.mp4', desc: '3D sprites synced to the beat. No purpose.' },
 ];
 
-const life = [
-	{ title: 'Chess', desc: "Played at the national level. 1800+ now. Went undefeated at the Mechanics' Institute as an unrated player." },
-	{ title: 'Running', desc: '39:13 to 33:00 in the 5K since February. Sub-30 next, and a half marathon.' },
-	{ title: 'Guitar', desc: 'I play to build intuition, the same way chess and math do.' },
-	{ title: 'Dancing', desc: 'Just for fun.' },
-	{ title: 'Hiking', desc: 'Always looking for a new spot to explore.' },
-	{ title: 'Math', desc: 'Relearning it properly, from the ground up.' },
-	{ title: 'Instagram', href: 'https://instagram.com/hindujareddy_', desc: "I explain AI in Telugu for people who use ChatGPT but aren't engineers." },
-];
 
 const isExternal = (href?: string) => !!href && href.startsWith('http');
 ---
@@ -98,22 +86,6 @@ const isExternal = (href?: string) => !!href && href.startsWith('http');
 						? <a href={b.href} {...(isExternal(b.href) ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>{b.title} <span class="arrow">↗</span></a>
 						: <span class="plain-title">{b.title}</span>}
 					<span class="compact-desc">{b.desc}</span>
-				</li>
-			))}
-		</ul>
-	</section>
-
-	<hr class="section-divider" />
-
-	<section>
-		<h2 class="section-heading">Life</h2>
-		<ul class="compact-list">
-			{life.map((l) => (
-				<li>
-					{l.href
-						? <a href={l.href} target="_blank" rel="noopener noreferrer">{l.title} <span class="arrow">↗</span></a>
-						: <span class="plain-title">{l.title}</span>}
-					<span class="compact-desc">{l.desc}</span>
 				</li>
 			))}
 		</ul>

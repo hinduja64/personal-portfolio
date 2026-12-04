@@ -4,7 +4,7 @@ import Analytics from '@vercel/analytics/astro';
 interface Props {
 	title: string;
 	description?: string;
-	active?: 'home' | 'now' | 'posts' | 'about';
+	active?: 'home' | 'posts' | 'about';
 }
 
 const {
@@ -19,7 +19,6 @@ const image = `${site}/avatar.jpeg`;
 
 const links = [
 	{ href: '/', label: 'Home', key: 'home' },
-	{ href: '/now', label: 'Now', key: 'now' },
 	{ href: '/posts', label: 'Writing', key: 'posts' },
 	{ href: '/about', label: 'About', key: 'about' },
 ];
